@@ -1,0 +1,533 @@
+
+/* =========================
+   1. พื้นฐานเว็บไซต์
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(ellipse at 20% 20%, #665d83, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, #8b718c, transparent 50%),
+        linear-gradient(135deg, #24283f, #51445f, #8a7183);
+
+    color: #fff5e9;
+    font-family: "Kanit", sans-serif;
+}
+
+/* =========================
+   2. พื้นหลังดาว
+========================= */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: #fff0c9;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+/* ดาวตก */
+
+.shooting-star {
+    position: fixed;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #fff2cc);
+    top: 20%;
+    left: -120px;
+    transform: rotate(-30deg);
+    animation: shooting 7s linear infinite;
+}
+
+@keyframes shooting {
+    0% {
+        left: -120px;
+        top: 20%;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    40% {
+        left: 120%;
+        top: 60%;
+        opacity: 0;
+    }
+
+    100% {
+        left: 120%;
+        opacity: 0;
+    }
+}
+
+/* =========================
+   3. จัดหน้าเว็บไซต์
+========================= */
+
+.container {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 35px 18px;
+}
+
+.page {
+    display: none;
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+
+    animation: pageEnter 0.8s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   4. ตัวอักษร
+========================= */
+
+.small-title {
+    color: #f5dba9;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.main-title {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(32px, 8vw, 52px);
+    color: #fff0d7;
+    text-shadow: 0 0 20px #e7c9e8;
+}
+
+.subtitle {
+    color: #ead9d4;
+    margin-top: 12px;
+    font-weight: 300;
+}
+
+.page-title {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(25px, 6vw, 38px);
+    color: #ffebd0;
+    margin-bottom: 25px;
+}
+
+/* =========================
+   5. กล่องของขวัญ
+========================= */
+
+.gift-area {
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gift {
+    position: relative;
+    width: 150px;
+    height: 130px;
+    animation: giftFloat 3s ease-in-out infinite;
+}
+
+@keyframes giftFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.gift-box {
+    position: absolute;
+    width: 140px;
+    height: 100px;
+    bottom: 0;
+    left: 5px;
+
+    background: #e8c9b6;
+    border-radius: 8px;
+    box-shadow: 0 15px 35px #17182f80;
+}
+
+.gift-box::before {
+    content: "";
+    position: absolute;
+    width: 25px;
+    height: 100%;
+    left: 58px;
+    background: #d49caa;
+}
+
+.gift-lid {
+    position: absolute;
+    z-index: 2;
+    width: 160px;
+    height: 28px;
+    top: 15px;
+    left: -5px;
+
+    background: #f2d9c6;
+    border-radius: 8px;
+    transform-origin: left bottom;
+    transition: transform 1s ease;
+}
+
+.gift-ribbon {
+    position: absolute;
+    z-index: 3;
+    width: 25px;
+    height: 100px;
+    bottom: 0;
+    left: 63px;
+    background: #d49caa;
+}
+
+.gift-bow {
+    position: absolute;
+    z-index: 4;
+    top: -10px;
+    left: 59px;
+    color: #fff0d7;
+    font-size: 40px;
+}
+
+.gift.open .gift-lid {
+    transform: translate(35px, -65px) rotate(25deg);
+}
+
+.gift.open {
+    animation: giftOpen 0.7s ease;
+}
+
+@keyframes giftOpen {
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* =========================
+   6. ปุ่ม
+========================= */
+
+button {
+    font-family: "Kanit", sans-serif;
+}
+
+.main-button,
+.nav-button {
+    border: 1px solid #f5dcbf;
+    background: #e7c9bb;
+    color: #51445f;
+
+    padding: 12px 25px;
+    border-radius: 30px;
+
+    font-size: 15px;
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px #17182f40;
+    transition: 0.3s;
+}
+
+.main-button:hover,
+.nav-button:hover {
+    background: #fff0d7;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #f5dcbf60;
+}
+
+.hint {
+    font-size: 12px;
+    color: #e4d4d2;
+    margin-top: 20px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   7. กล่องข้อความ
+========================= */
+
+.message-card,
+.final-card {
+    position: relative;
+
+    width: 100%;
+    padding: 25px;
+
+    border: 1px solid #fff0d080;
+    border-radius: 25px;
+
+    background: linear-gradient(
+        145deg,
+        #fff0dfed,
+        #e7d5e7ed
+    );
+
+    color: #65546a;
+
+    box-shadow: 0 15px 50px #17182f50;
+    backdrop-filter: blur(10px);
+}
+
+/* =========================
+   8. รูปภาพ 3 รูป
+========================= */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.photo-frame {
+    padding: 7px;
+    border-radius: 14px;
+    background: #fffaf2;
+    box-shadow: 0 5px 15px #64506b25;
+    transform: rotate(-2deg);
+    transition: 0.4s;
+}
+
+.photo-frame:nth-child(2) {
+    transform: rotate(2deg) translateY(-8px);
+}
+
+.photo-frame:nth-child(3) {
+    transform: rotate(-1deg);
+}
+
+.photo-frame:hover {
+    transform: translateY(-10px) rotate(0);
+}
+
+.photo-frame img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+.photo-frame span {
+    display: block;
+    font-size: 11px;
+    padding-top: 7px;
+}
+
+.card-message {
+    margin-top: 25px;
+    line-height: 2;
+}
+
+/* =========================
+   9. จดหมายอวยพร
+========================= */
+
+.letter {
+    padding: 35px 25px;
+    line-height: 2.2;
+    min-height: 280px;
+}
+
+.moon {
+    font-size: 45px;
+    margin-bottom: 15px;
+    color: #b69abf;
+}
+
+.typing-text {
+    white-space: pre-line;
+    min-height: 120px;
+}
+
+.letter-end {
+    text-align: right;
+    margin-top: 25px;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+}
+
+/* =========================
+   10. หน้าคำอวยพร
+========================= */
+
+.big-star {
+    font-size: 65px;
+    color: #c6a4c9;
+    animation: twinkle 2s infinite alternate;
+}
+
+.wish-card h3 {
+    margin: 15px 0;
+    font-size: 23px;
+}
+
+.wish-card p {
+    line-height: 2;
+}
+
+.highlight {
+    margin-top: 25px;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    color: #96789c;
+}
+
+/* =========================
+   11. หน้าสุดท้าย
+========================= */
+
+.final-card {
+    padding: 45px 25px;
+}
+
+.final-moon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.final-card h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 40px;
+}
+
+.final-card p {
+    margin-top: 15px;
+    line-height: 2;
+}
+
+.final-text {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+}
+
+.final-decoration {
+    margin-top: 25px;
+    font-size: 25px;
+    color: #b28db5;
+}
+
+/* =========================
+   12. ปุ่มเปลี่ยนหน้า
+========================= */
+
+.navigation {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    margin-top: 35px;
+}
+
+.navigation.show {
+    display: flex;
+}
+
+#pageCounter {
+    font-size: 13px;
+    color: #fff0d7;
+}
+
+.nav-button {
+    padding: 9px 17px;
+    font-size: 13px;
+}
+
+/* =========================
+   13. มือถือ
+========================= */
+
+@media (max-width: 480px) {
+
+    .container {
+        padding: 25px 15px;
+    }
+
+    .message-card {
+        padding: 17px;
+    }
+
+    .photo-grid {
+        gap: 7px;
+    }
+
+    .photo-frame {
+        padding: 5px;
+    }
+
+    .photo-frame span {
+        font-size: 9px;
+    }
+
+    .navigation {
+        gap: 9px;
+    }
+
+    .nav-button {
+        padding: 8px 12px;
+    }
+}
+
+/* ลดการเคลื่อนไหวสำหรับผู้ที่ตั้งค่าลด motion */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
